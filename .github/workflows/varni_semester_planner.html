@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#be185d">
+<title>Varni's Semester Planner</title>
+<style>
+:root{--pink:#be185d;--pink2:#fce7f3;--pink3:#831843;--bg:#fff7fb;--card:#fff;--muted:#786878;--line:#f3cadd;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#332532;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#fbcfe8,#fce7f3);padding:24px 18px 20px;color:var(--pink3)}
+header h1{margin:0;font-size:26px}header p{margin:5px 0 0;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat strong{display:block;font-size:24px;color:var(--pink)}
+.progress{height:10px;background:#fce7f3;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
+nav{display:flex;gap:7px;overflow-x:auto;margin:15px 0}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;white-space:nowrap;color:var(--pink3);font-weight:650}
+nav button.active{background:var(--pink);color:white;border-color:var(--pink)}
+h2{font-size:19px;margin:4px 0 12px;color:var(--pink3)}
+h3{font-size:16px;margin:12px 0 8px}
+.item{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px solid #f8e5ee}
+.item:last-child{border-bottom:0}.item input{width:19px;height:19px;accent-color:var(--pink);flex:none;margin-top:2px}
+.item.done label{text-decoration:line-through;color:#8b7d88}
+small,.muted{color:var(--muted)}.subject{padding:12px 0;border-bottom:1px solid var(--line)}
+.units{display:flex;flex-wrap:wrap;gap:8px}.unit{display:flex;align-items:center;gap:6px;background:#fff7fb;border:1px solid var(--line);padding:7px 9px;border-radius:10px;font-size:14px}
+.unit input{accent-color:var(--pink);width:17px;height:17px}
+.date{font-weight:700;color:var(--pink3);min-width:130px}
+.event{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #f7e5ed}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+button{cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.action{border:0;border-radius:10px;background:var(--pink);color:#fff;padding:10px 13px;font-weight:650}
+.secondary{background:#fce7f3;color:var(--pink3)}
+.notice{background:#fff1f7;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--pink3);line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>🎀 Varni's Semester Planner</h1><p>First semester • December 2026 – January 2027</p></header>
+<main>
+  <section class="stats">
+    <div class="stat"><small>Syllabus progress</small><strong id="pct">0%</strong><small id="unitCount">0 / 35 units</small></div>
+    <div class="stat"><small>Practical tasks</small><strong id="pracCount">0</strong><small>completed</small></div>
+    <div class="stat"><small>Revision tasks</small><strong id="revCount">0</strong><small>completed</small></div>
+    <div class="stat"><small>Planner status</small><strong id="status">Ready</strong><small>Keep going 💗</small></div>
+  </section>
+  <div class="progress"><span id="bar"></span></div>
+  <nav>
+    <button class="active" data-tab="home">Overview</button>
+    <button data-tab="syllabus">Syllabus</button>
+    <button data-tab="practical">Practicals</button>
+    <button data-tab="revision">Revision</button>
+    <button data-tab="notes">Notes</button>
+  </nav>
+  <section id="home" class="panel tab">
+    <h2>Your schedule 📅</h2>
+    <div class="event"><div class="date">Dec 18–21</div><div>Initial semester study; prepare for C practical.</div></div>
+    <div class="event"><div class="date">Dec 22</div><div>C Programming practical examination.</div></div>
+    <div class="event"><div class="date">Dec 23</div><div>Semester study and Physics practical preparation.</div></div>
+    <div class="event"><div class="date">Dec 24</div><div>Physics practical examination.</div></div>
+    <div class="event"><div class="date">Dec 25–26</div><div>Rameswaram trip ❤️ — planned study break.</div></div>
+    <div class="event"><div class="date">Dec 27–Jan 2</div><div>Main theory syllabus preparation. Target: complete all 35 units by Jan 2 afternoon.</div></div>
+    <div class="event"><div class="date">Jan 2 afternoon onward</div><div>ECE, EEE and Workshop practical preparation.</div></div>
+    <div class="event"><div class="date">Jan 4–6</div><div>Possible ECE / EEE / Workshop practical window — confirm with college.</div></div>
+    <div class="event"><div class="date">Jan 6–8</div><div>Expected theory exam starting window — exact timetable not announced.</div></div>
+    <p class="notice">Dates for the January practicals and theory papers are provisional until your college confirms the timetable. The checklist does not assume an exact exam order.</p>
+  </section>
+  <section id="syllabus" class="panel tab" hidden>
+    <h2>35-unit syllabus checklist 📚</h2><p class="muted">Tick a unit when you have studied it. Your progress is saved automatically in this browser.</p>
+    <div id="subjects"></div>
+  </section>
+  <section id="practical" class="panel tab" hidden>
+    <h2>Practical preparation 🧪</h2>
+    <h3>December practicals</h3><div id="decPrac"></div>
+    <h3>January practicals</h3><div id="janPrac"></div>
+    <p class="notice">For workshop, revise the procedures, tools identification, diagrams and safety rules taught by your instructors.</p>
+  </section>
+  <section id="revision" class="panel tab" hidden>
+    <h2>Final revision checklist ✍️</h2><div id="revisionList"></div>
+  </section>
+  <section id="notes" class="panel tab" hidden>
+    <h2>My notes and pending topics 📝</h2>
+    <textarea id="notesBox" placeholder="Write difficult topics, pending work, exam dates or reminders here..."></textarea>
+    <p class="muted">Notes save automatically on this device.</p>
+    <div class="actions"><button class="action secondary" id="export">Export my progress backup</button><button class="action secondary" id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" hidden></div>
+  </section>
+  <footer>Made for Varni 💗 • Your progress is stored locally in this browser.</footer>
+</main>
+<script>
+const subjects=[["Mathematics",5],["Physics",5],["Chemistry",5],["C Programming",5],["Civil Engineering",2],["Mechanical Engineering",3],["English",5],["Tamil",5]];
+const decPrac=["Prepare C practical record","Revise C programs and outputs","December 22 – C practical examination","Prepare Physics practical record","Revise Physics experiments and viva","December 24 – Physics practical examination"];
+const janPrac=["ECE practical – revise experiments and viva","EEE practical – revise experiments and viva","Workshop – Drilling","Workshop – Plumbing","Workshop – Lathe","Workshop – Carpentry","Workshop – Welding","Revise workshop procedures and safety","Prepare practical viva questions","Check practical records and required materials"];
+const revisions=["Mathematics – formulas and problem practice","Physics – formulas and numericals","Chemistry – reactions, equations and theory","C Programming – programs, outputs and dry runs","Civil – important questions","Mechanical – important questions","English – grammar and literature","Tamil – important questions","Revise difficult or unfinished units"];
+const KEY="varniSemesterPlanner2026_v1";
+let data={checks:{},notes:""};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)data={...data,...saved};}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));updateStats();}
+function checkboxRow(id,label){const wrap=document.createElement("div");wrap.className="item"+(data.checks[id]?" done":"");const input=document.createElement("input");input.type="checkbox";input.checked=!!data.checks[id];input.id="c_"+id;const text=document.createElement("label");text.htmlFor=input.id;text.textContent=label;input.addEventListener("change",()=>{data.checks[id]=input.checked;wrap.classList.toggle("done",input.checked);save();});wrap.append(input,text);return wrap;}
+const subjectsEl=document.getElementById("subjects");
+subjects.forEach(([name,n])=>{const box=document.createElement("div");box.className="subject";const h=document.createElement("h3");h.textContent=name;box.append(h);const units=document.createElement("div");units.className="units";for(let i=1;i<=n;i++){const id="unit:"+name+":"+i;const label=document.createElement("label");label.className="unit";const input=document.createElement("input");input.type="checkbox";input.checked=!!data.checks[id];input.addEventListener("change",()=>{data.checks[id]=input.checked;save();});label.append(input,document.createTextNode("Unit "+i));units.append(label);}box.append(units);subjectsEl.append(box);});
+function renderList(target,items,prefix){const el=document.getElementById(target);items.forEach((x,i)=>el.append(checkboxRow(prefix+i,x)));}
+renderList("decPrac",decPrac,"dec:");
+renderList("janPrac",janPrac,"jan:");
+renderList("revisionList",revisions,"rev:");
+document.getElementById("notesBox").value=data.notes||"";
+document.getElementById("notesBox").addEventListener("input",e=>{data.notes=e.target.value;localStorage.setItem(KEY,JSON.stringify(data));});
+function updateStats(){let total=0,done=0;subjects.forEach(([name,n])=>{total+=n;for(let i=1;i<=n;i++)if(data.checks["unit:"+name+":"+i])done++;});const p=Object.keys(data.checks).filter(k=>(k.startsWith("dec:")||k.startsWith("jan:"))&&data.checks[k]).length;const r=revisions.filter((_,i)=>data.checks["rev:"+i]).length;document.getElementById("pct").textContent=Math.round(done/total*100)+"%";document.getElementById("unitCount").textContent=done+" / "+total+" units";document.getElementById("bar").style.width=(done/total*100)+"%";document.getElementById("pracCount").textContent=p;document.getElementById("revCount").textContent=r;document.getElementById("status").textContent=done===total?"Complete":"In progress";}
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".tab").forEach(t=>t.hidden=t.id!==btn.dataset.tab);}));
+document.getElementById("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="varni-semester-progress-backup.json";a.click();URL.revokeObjectURL(a.href);});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed.checks||typeof parsed.checks!=="object")throw Error();data={checks:parsed.checks,notes:parsed.notes||""};localStorage.setItem(KEY,JSON.stringify(data));location.reload();}catch(err){alert("That backup file could not be read.");}});
+updateStats();
+</script>
+</body>
+</html>
